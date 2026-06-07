@@ -1,0 +1,94 @@
+
+
+git clone https://github.com/Shivam-424/Git-Demo.git
+   88  ls
+   89  cd Git-Demo/
+   90  ls
+   91  vim hello.py
+   92  cd branch-test
+   93  git add .
+   94  git marge -m "first commit"
+   95  git commit -m "first commit"
+   96  git config --global credential.helper store
+   97  git push origin main
+   98  git config --global credential.helper store
+   99  git checkout -b d-1
+  100  git checkout -b d-2
+  101  git checkout -b d-1
+  102  git checkout  d-1
+  103  vim hello.py
+  104  git add hello.py
+  105  git commit -m "1 commit"
+  106  git checkout  d-2
+  107  vim hello.py
+  108  git add hello.py
+  109  git commit -m "1 commit"
+  110  git merge d-1
+  111  vim hello.py
+  112  git add hello.py
+  113  git commit -m "new commit"
+  114  git merge d-1
+  115  git checkout main
+  116  git merge d-2
+  117  git push origin main
+  118  git branch -d d-1
+  119  git branch -d d-2
+  120  ls
+  121  vim hello.py
+  122  history
+``````````````````````````````````````````
+Docker:(image tag removal)
+$mkdir <app-program>
+$cd app-program
+
+$nano hello.py
+print('hello dev, from Docker')
+
+$nano Dockerfile
+FROM	python:3.9
+WORKDIR	/app
+COPY	hello.py	/app
+CMD	["python" , "hello.py"]
+
+ls
+docker build -t myapp:latest .
+docker tag app:latest app:v1
+docker tag myapp:latest myapp:v1
+docker images
+docker rmi myapp:v1
+docker images
+`````````````````````````````````````
+git init
+echo "Hello" > first.txt
+
+Run git add first.txt
+
+Run git commit -m "1st commit"
+
+echo "World" > second.txt
+
+Run git add second.txt
+
+Run git commit -m "2nd commit"
+
+echo "!!!" > third.txt
+
+Run git add third.txt
+
+Run git commit -m "3rd commit"
+
+ls
+
+git log --oneline
+
+ls
+
+git revert HEAD
+
+ls
+
+git revert HEAD~2
+
+ls 
+
+git log --oneline
