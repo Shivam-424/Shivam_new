@@ -1,0 +1,53 @@
+1]Nginx:
+````````````````````
+mkdir webpages
+cd   webpages
+echo "Hi from inside our CDAC nginx container!"   >   index.html
+cd ..
+docker   run   -p   8080:80   --name   another_nginx   -v %cd%/webpages:/usr/share/nginx/html    -d     nginx
+echo "Updated from host machine!"  >  webpages/index.html
+Page updates immediately
+echo "Second update!"  >  webpages/index.html
+Instant change visible
+docker  exec  -it   another_nginx   /bin/bash
+cat   /usr/share/nginx/html/index.html
+`````````````````````````````````````````
+docker compose:
+```````````````````
+mkdir   ~/java_docker_compose
+cd   ~/java_docker_compose
+
+
+sudo nano HelloWorld.java
+```````````````````````````
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+
+sudo nano Dockerfile
+````````````````````
+
+FROM eclipse-temurin:17-jdk-alpine
+
+WORKDIR  /my-compose-app
+
+COPY    HelloWorld.java  /my-compose-app
+
+RUN   javac   HelloWorld.java
+
+CMD   ["java",   "HelloWorld"]
+
+sudo docker-compuse.yml
+`````````````````````````````
+
+service:
+    java-helloworld:
+	build
+	container_name:	java-helloworld-container
+	command: ["java", "HelloWorld"]
+
+# docker compus up
+# docker compose down
+
