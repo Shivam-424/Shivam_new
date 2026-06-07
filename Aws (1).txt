@@ -1,0 +1,108 @@
+Aws:
+1]vpc:
+ Action
+Create a new VPC ->   VPC Type
+VPC and more
+Name tag->  my-ditiss-lab
+IPv4 CIDR block -> 172.20.0.0/16
+Number of Availability Zones ->1
+Number of Public Subnets ->1
+Number of Private Subnets-> 1
+Customize Subnet CIDR Blocks
+Open / Enabled
+Public Subnet CIDR Block
+172.20.0.0/17
+Private Subnet CIDR Block
+172.20.128.0/17
+
+NAT Gateway
+Zonal -> In 1 AZ
+
+VPC Endpoints
+None
+
+Final Step
+Click Create VPC
+``````
+2]instatnce-1
+
+ Step / Field
+Value / Selection
+Action
+Create a new EC2 instance
+AMI
+Amazon Linux
+Instance Name
+My-EC2-public-instance
+Key Pair
+Reuse/Generate
+Network Settings
+Edit
+VPC
+my-ditiss-lab
+Subnet
+Select the Public subnet
+Auto-assign Public IP
+Enable
+Final Step
+Click Launch instance
+``````````````````
+3]instance-2
+ Step / Field
+Value / Selection
+Action
+Create a new EC2 instance
+AMI
+Amazon Linux
+Instance Name
+My-EC2-private-instance
+Key Pair
+Reuse
+Network Settings
+Edit and open port 80
+VPC
+my-ditiss-lab
+Subnet
+Select the Private subnet
+Auto-assign Public IP
+Disable
+Final Step
+Click Launch instance
+``````````````
+ Action / Command
+Details / Description
+PuTTYgen → Load → Select .ppk file → Conversions → Export OpenSSH key → Save as .pem in the same directory
+—
+Copy .pem file to Linux VM
+Use copy-paste/WinSCP/mail to transfer the .pem file from Windows to your Linux virtual machine.
+Change file permissions
+Run: chmod 400 <.pem file name>
+
+
+Connect to Public EC2 Instance
+ssh -i <.pem file> ec2-user@<public IP of public instance>
+`````````````````
+WinSCP Connection to Public Instance
+In WinSCP → Advanced → SSH → Authentication → Private key file → Select .ppk file → Connect
+Copy .pem file to Public Instance
+Transfer the .pem file from your local Windows machine to the public EC2 instance
+Set Correct Permissions on Public Instance
+On the public instance terminal: chmod 400 <.pem file name>
+SSH from Public to Private Instance
+On the public instance terminal: ssh -i <.pem file> ec2-user@<private IP of private instance>
+`````````````````
+ 
+sudo yum install httpd -y
+sudo service httpd start
+Start the Apache service
+sudo chkconfig httpd on
+
+
+curl   localhost
+Start Putty
+curl <private IP of private instance>
+```````````````````
+Test connectivity — you should see the Apache home page
+—
+The public instance acts as a bastion host, providing secure access to the private instance
+
